@@ -1,18 +1,12 @@
-/* ============================================================
-   style.css
-   หมายเหตุ: มีจุดที่ต้องแก้ไข 2 จุดในไฟล์นี้ (จุดที่ 11 และ 12)
-   ============================================================ */
-
 :root {
-  /* ===== แก้ไขจุดที่ 11 : เปลี่ยนรหัสสีทั้ง 2 บรรทัดเป็นสีที่ตนเองชอบ ===== */
-  --color-brand: #4f46e5;
+  --color-brand: #6366f1;
   --color-brand-soft: #eef2ff;
 
-  --color-text: #1f2933;
-  --color-muted: #6b7280;
+  --color-text: #1e293b;
+  --color-muted: #64748b;
   --color-surface: #ffffff;
-  --color-bg: #f4f5f7;
-  --radius: 16px;
+  --color-bg: #f1f5f9;
+  --radius: 20px;
 }
 
 * {
@@ -23,7 +17,7 @@
 
 body {
   font-family: "Segoe UI", "Sarabun", system-ui, sans-serif;
-  background-color: var(--color-bg);
+  background: linear-gradient(135deg, #eef2ff, #e0e7ff);
   color: var(--color-text);
   min-height: 100vh;
   display: flex;
@@ -38,44 +32,52 @@ body {
 .card {
   background-color: var(--color-surface);
   width: 100%;
-  max-width: 380px;
-  padding: 32px 28px;
+  max-width: 400px;
+  padding: 36px 30px;
   border-radius: var(--radius);
-  border: 1px solid #e5e7eb;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 20px 45px rgba(30, 41, 59, 0.12);
   text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 25px 55px rgba(30, 41, 59, 0.16);
 }
 
 .card__avatar {
-  width: 88px;
-  height: 88px;
-  margin: 0 auto 16px;
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 18px;
   border-radius: 50%;
-  background-color: var(--color-brand);
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
   color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 32px;
+  font-size: 34px;
   font-weight: 700;
   letter-spacing: 1px;
+  box-shadow: 0 10px 25px rgba(99, 102, 241, 0.3);
 }
 
 .card__name {
-  font-size: 22px;
+  font-size: 23px;
   font-weight: 700;
+  color: #1e293b;
 }
 
 .card__tagline {
   color: var(--color-muted);
   font-size: 15px;
-  margin-top: 6px;
+  margin-top: 8px;
 }
 
 .card__divider {
   border: none;
-  border-top: 1px solid #e5e7eb;
-  margin: 20px 0;
+  border-top: 1px solid #e2e8f0;
+  margin: 22px 0;
 }
 
 .card__info {
@@ -86,8 +88,9 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  padding: 8px 0;
-  border-bottom: 1px dashed #e5e7eb;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px dashed #e2e8f0;
 }
 
 .info-row:last-child {
@@ -101,13 +104,15 @@ body {
 
 .info-row dd {
   font-weight: 600;
+  text-align: right;
+  color: #334155;
 }
 
 .card__subtitle {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--color-muted);
-  margin: 20px 0 12px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #475569;
+  margin: 22px 0 13px;
 }
 
 .skill-list {
@@ -115,7 +120,7 @@ body {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px;
+  gap: 9px;
 }
 
 .skill-list li {
@@ -123,26 +128,38 @@ body {
   color: var(--color-brand);
   font-size: 13px;
   font-weight: 600;
-  padding: 6px 14px;
+  padding: 7px 15px;
   border-radius: 999px;
+  border: 1px solid #c7d2fe;
+  transition: all 0.2s ease;
+}
+
+.skill-list li:hover {
+  background-color: var(--color-brand);
+  color: #ffffff;
+  transform: translateY(-2px);
 }
 
 .card__link {
   display: inline-block;
-  margin-top: 24px;
+  margin-top: 26px;
+  padding: 9px 18px;
   color: var(--color-brand);
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
-  border-bottom: 1px solid transparent;
+  border: 1px solid #c7d2fe;
+  border-radius: 10px;
+  transition: all 0.2s ease;
 }
 
 .card__link:hover {
-  border-bottom-color: var(--color-brand);
+  background-color: var(--color-brand);
+  color: #ffffff;
+  border-color: var(--color-brand);
 }
 
-/* ===== แก้ไขจุดที่ 12 : เปลี่ยนสีข้อความใน footer ให้ต่างจากเดิม ===== */
 .page-footer {
-  color: #9ca3af;
+  color: #64748b;
   font-size: 13px;
 }
